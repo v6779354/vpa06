@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Карточка товара</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 40px; }
+  .card {
+    max-width: 320px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    text-align: center;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 20px; color: #222; }
+  .card .price { font-size: 22px; color: #e63946; font-weight: bold; margin: 8px 0; }
+  .card .qty { font-size: 14px; color: #555; }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>{{ product }}</h2>
+    <div class="price">{{ price }} ₽</div>
+    <div class="qty">В наличии: {{ qty }} шт.</div>
+  </div>
+
+</body>
+</html>

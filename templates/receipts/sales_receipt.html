@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Товарный чек {{receipt_number}}</title>
+  <style>
+    @page { size: A5; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #111;
+    }
+    .receipt {
+      max-width: 520px;
+      margin: 0 auto;
+      border: 1px solid #222;
+      padding: 18px 16px 14px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 0.08em;
+    }
+    .store {
+      text-align: center;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+    .meta, .footer {
+      font-size: 12px;
+      text-align: center;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+    .meta p, .footer p { margin: 2px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin: 12px 0 10px;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 7px 8px;
+      text-align: center;
+      vertical-align: middle;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      font-size: 12px;
+    }
+    th { background: #efefef; font-weight: 700; }
+    .col-name { width: 42%; }
+    .total-row td { font-weight: 700; }
+    .sign {
+      display: table;
+      width: 100%;
+      margin-top: 16px;
+      font-size: 12px;
+    }
+    .sign div {
+      display: table-cell;
+      width: 50%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="receipt">
+    <h1>ТОВАРНЫЙ ЧЕК</h1>
+    <p class="store">{{store_name}}</p>
+    <div class="meta">
+      <p>{{address}}</p>
+      <p>ИНН {{inn}}</p>
+      <p>Чек № {{receipt_number}} от {{date}} {{time}}</p>
+      <p>Кассир: {{cashier}}</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 10%;">№</th>
+          <th class="col-name">Наименование</th>
+          <th>Кол-во</th>
+          <th>Цена, ₽</th>
+          <th>Сумма, ₽</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>{{product}}</td>
+          <td>{{qty}}</td>
+          <td>{{price}}</td>
+          <td>{{total}}</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="4">Итого к оплате</td>
+          <td>{{total}}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="footer">
+      <p>Способ оплаты: {{payment}}</p>
+      <p>Спасибо за покупку!</p>
+    </div>
+    <div class="sign">
+      <div>Кассир ___________</div>
+      <div>Покупатель ___________</div>
+    </div>
+  </div>
+</body>
+</html>

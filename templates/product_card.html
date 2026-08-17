@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Карточка товара — {{product}}</title>
+  <style>
+    @page { size: A5; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #222;
+      background: #f4f4f4;
+    }
+    .card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #d0d0d0;
+      border-radius: 10px;
+      padding: 22px 20px 18px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+    .subtitle {
+      margin: 0 0 16px;
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    th, td {
+      border: 1px solid #555;
+      padding: 8px 10px;
+      text-align: center;
+      vertical-align: middle;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    th {
+      width: 38%;
+      background: #f0f0f0;
+      font-weight: 700;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #c1121f;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>КАРТОЧКА ТОВАРА</h1>
+    <p class="subtitle">{{product}}</p>
+    <table>
+      <tr>
+        <th>Наименование</th>
+        <td>{{product}}</td>
+      </tr>
+      <tr>
+        <th>Цена</th>
+        <td class="price">{{price}} ₽</td>
+      </tr>
+      <tr>
+        <th>В наличии</th>
+        <td>{{qty}} шт.</td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

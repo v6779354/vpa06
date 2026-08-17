@@ -1,0 +1,3 @@
+Roboto font files in this folder are Copyright 2011 Google Inc.
+Licensed under the Apache License, Version 2.0.
+Source: https://github.com/googlefonts/roboto-2
